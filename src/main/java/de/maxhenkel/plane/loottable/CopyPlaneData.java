@@ -7,6 +7,7 @@ import de.maxhenkel.plane.item.ModItems;
 import de.maxhenkel.plane.item.PlaneData;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.LootContext;
@@ -15,8 +16,9 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 
 import java.util.Optional;
+import java.util.Set;
 
-public class CopyPlaneData extends LootItemConditionalFunction {
+public class CopyPlaneData extends LootItemConditionalFunction.ContextUser {
 
     public static final MapCodec<CopyPlaneData> CODEC = RecordCodecBuilder.mapCodec(instance -> commonFields(instance).apply(instance, CopyPlaneData::new));
 
@@ -41,8 +43,13 @@ public class CopyPlaneData extends LootItemConditionalFunction {
     }
 
     @Override
-    public MapCodec<? extends LootItemConditionalFunction> codec() {
+    public MapCodec<? extends LootItemConditionalFunction.ContextUser> codec() {
         return CODEC;
+    }
+
+    @Override
+    public Set<ContextKey<?>> getRequiredParams() {
+        return Set.of(LootContextParams.THIS_ENTITY);
     }
 
 }

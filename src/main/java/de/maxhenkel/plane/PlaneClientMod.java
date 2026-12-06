@@ -9,22 +9,24 @@ import de.maxhenkel.plane.events.RenderEvents;
 import de.maxhenkel.plane.gui.ContainerPlane;
 import de.maxhenkel.plane.gui.PlaneScreen;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.registries.DeferredClientRegister;
 import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.sdl.SDLScancode;
 
 @Mod(value = PlaneMod.MODID, dist = Dist.CLIENT)
 @EventBusSubscriber(modid = PlaneMod.MODID, value = Dist.CLIENT)
 public class PlaneClientMod {
+
+    private static final DeferredClientRegister.EntityRenderers ENTITY_RENDERERS = new DeferredClientRegister.EntityRenderers(PlaneMod.MODID);
+    private static final DeferredClientRegister.MenuScreen MENU_SCREENS = new DeferredClientRegister.MenuScreen(PlaneMod.MODID);
 
     public static KeyMapping.Category KEY_CATEGORY_PLANE;
     public static KeyMapping PLANE_KEY;
@@ -37,15 +39,22 @@ public class PlaneClientMod {
     public static KeyMapping START_KEY;
     public static KeyMapping BRAKE_KEY;
 
+    public PlaneClientMod(IEventBus eventBus) {
+        ENTITY_RENDERERS.register(eventBus);
+        MENU_SCREENS.register(eventBus);
+
+        ENTITY_RENDERERS.registerRenderer(PlaneMod.PLANE_ENTITY_TYPE, PlaneModel::new);
+        ENTITY_RENDERERS.registerRenderer(PlaneMod.CARGO_PLANE_ENTITY_TYPE, CargoPlaneModel::new);
+        ENTITY_RENDERERS.registerRenderer(PlaneMod.TRANSPORTER_PLANE_ENTITY_TYPE, TransporterPlaneModel::new);
+        ENTITY_RENDERERS.registerRenderer(PlaneMod.BUSH_PLANE_ENTITY_TYPE, BushPlaneModel::new);
+
+        MENU_SCREENS.<ContainerPlane, PlaneScreen>registerScreen(PlaneMod.PLANE_CONTAINER_TYPE, PlaneScreen::new);
+    }
+
     @SubscribeEvent
     static void clientSetup(FMLClientSetupEvent event) {
         NeoForge.EVENT_BUS.register(new KeyEvents());
         NeoForge.EVENT_BUS.register(new RenderEvents());
-
-        EntityRenderers.register(PlaneMod.PLANE_ENTITY_TYPE.get(), manager -> new PlaneModel(manager));
-        EntityRenderers.register(PlaneMod.CARGO_PLANE_ENTITY_TYPE.get(), manager -> new CargoPlaneModel(manager));
-        EntityRenderers.register(PlaneMod.TRANSPORTER_PLANE_ENTITY_TYPE.get(), manager -> new TransporterPlaneModel(manager));
-        EntityRenderers.register(PlaneMod.BUSH_PLANE_ENTITY_TYPE.get(), manager -> new BushPlaneModel(manager));
     }
 
     @SubscribeEvent
@@ -72,12 +81,4 @@ public class PlaneClientMod {
         event.register(START_KEY);
         event.register(BRAKE_KEY);
     }
-
-    @SubscribeEvent
-    static void onRegisterScreens(RegisterMenuScreensEvent containers) {
-        MenuScreens.ScreenConstructor factory = (MenuScreens.ScreenConstructor<ContainerPlane, PlaneScreen>) (container, playerInventory, name) -> new PlaneScreen(container, playerInventory, name);
-        containers.register(PlaneMod.PLANE_CONTAINER_TYPE.get(), factory);
-
-    }
-
 }

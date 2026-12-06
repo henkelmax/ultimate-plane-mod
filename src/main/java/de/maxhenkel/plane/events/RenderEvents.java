@@ -11,8 +11,8 @@ import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
@@ -95,7 +95,7 @@ public class RenderEvents {
         int yStart = height - texHeight - padding;
         int xStart = width - texWidth - padding;
 
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, PLANE_INFO_TEXTURE, xStart, yStart, 0, 0, texWidth, texHeight, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, PLANE_INFO_TEXTURE, xStart, yStart, 0, 0, texWidth, texHeight, 256, 256);
 
         Font font = mc.font;
 

@@ -5,7 +5,7 @@ import de.maxhenkel.corelib.math.MathUtils;
 import de.maxhenkel.plane.PlaneMod;
 import de.maxhenkel.plane.entity.EntityPlaneSoundBase;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.FormattedCharSequence;
@@ -32,8 +32,8 @@ public class PlaneScreen extends ScreenBase<ContainerPlane> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY) {
-        super.extractLabels(guiGraphics, mouseX, mouseY);
+    protected void extractLabels(GuiGraphicsExtractor guiGraphics) {
+        super.extractLabels(guiGraphics);
 
         guiGraphics.text(font, plane.getName().getVisualOrderText(), 7, 61, FONT_COLOR, false);
         guiGraphics.text(font, playerInv.getDisplayName().getVisualOrderText(), 8, this.imageHeight - 96 + 2, FONT_COLOR, false);
@@ -42,6 +42,8 @@ public class PlaneScreen extends ScreenBase<ContainerPlane> {
         guiGraphics.text(font, TEXT_DAMAGE.getVisualOrderText(), 95, 9, FONT_COLOR, false);
         guiGraphics.text(font, TEXT_ENGINE.getVisualOrderText(), 7, 35, FONT_COLOR, false);
 
+        int mouseX =guiGraphics.mouseX();
+        int mouseY =guiGraphics.mouseY();
         if (mouseX >= leftPos + 8 && mouseX < leftPos + 80 && mouseY >= topPos + 20 && mouseY < topPos + 30) {
             List<FormattedCharSequence> list = new ArrayList<>();
             list.add(Component.translatable("tooltip.plane.fuel", String.valueOf(plane.getFuel())).getVisualOrderText());
@@ -62,8 +64,8 @@ public class PlaneScreen extends ScreenBase<ContainerPlane> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTicks) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTicks);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
 
         drawFuel(guiGraphics, (float) plane.getFuel() / (float) plane.getFuelCapacity());
         drawDamage(guiGraphics, (100F - Math.min(plane.getPlaneDamage(), 100F)) / 100F);
@@ -74,21 +76,21 @@ public class PlaneScreen extends ScreenBase<ContainerPlane> {
         int scaled = (int) (72F * percent);
         int i = leftPos;
         int j = topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + 8, j + 20, 176, 0, scaled, 10, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, i + 8, j + 20, 176, 0, scaled, 10, 256, 256);
     }
 
     public void drawThrottle(GuiGraphicsExtractor guiGraphics, float percent) {
         int scaled = (int) (72F * percent);
         int i = leftPos;
         int j = topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + 8, j + 46, 176, 10, scaled, 10, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, i + 8, j + 46, 176, 10, scaled, 10, 256, 256);
     }
 
     public void drawDamage(GuiGraphicsExtractor guiGraphics, float percent) {
         int scaled = (int) (72F * percent);
         int i = leftPos;
         int j = topPos;
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED, texture, i + 96, j + 20, 176, 20, scaled, 10, 256, 256);
+        guiGraphics.blit(GuiPipeline.TEXTURED, texture, i + 96, j + 20, 176, 20, scaled, 10, 256, 256);
     }
 
 }

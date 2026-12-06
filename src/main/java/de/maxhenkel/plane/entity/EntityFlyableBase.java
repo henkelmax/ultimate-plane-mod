@@ -23,7 +23,7 @@ public abstract class EntityFlyableBase extends EntityVehicleBase {
     }
 
     @Override
-    protected void checkFallDamage(double y, boolean onGroundIn, BlockState state, BlockPos pos) {
+    protected void checkFallDamage(boolean onGround, BlockState onState, BlockPos pos) {
 
     }
 

@@ -108,7 +108,7 @@ public abstract class EntityVehicleBase extends Entity {
     protected void applyOriantationsToEntity(Entity entityToUpdate) {
         entityToUpdate.setYBodyRot(getYRot());
         float f = Mth.wrapDegrees(entityToUpdate.getYRot() - getYRot());
-        float f1 = Mth.clamp(f, -130.0F, 130.0F);
+        float f1 = Math.clamp(f, -130.0F, 130.0F);
         entityToUpdate.yRotO += f1 - f;
         entityToUpdate.setYRot(entityToUpdate.getYRot() + f1 - f);
         entityToUpdate.setYHeadRot(entityToUpdate.getYRot());

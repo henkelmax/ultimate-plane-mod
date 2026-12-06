@@ -94,7 +94,7 @@ public abstract class EntityPlaneControlBase extends EntityPlaneDamageBase {
         if (Math.abs(speed) > 0F) {
             // Let the player turn quicker the slower the plane goes
             rotationSpeed = 0.5F / (float) Math.pow(speed, 2F); //rotation modifier+0.5
-            rotationSpeed = Mth.clamp(rotationSpeed, 1F, 5F);
+            rotationSpeed = Math.clamp(rotationSpeed, 1F, 5F);
         }
 
         deltaRotation = 0F;
