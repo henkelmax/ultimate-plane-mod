@@ -8,7 +8,8 @@ version = "${mod_version}"
 displayName = "Ultimate Plane Mod"
 updateJSONURL = "https://update.maxhenkel.de/neoforge/plane"
 displayURL = "https://www.curseforge.com/minecraft/mc-mods/ultimate-plane-mod"
-bannerFile = "icon.png"
+logoFile = "icon.png"
+iconFile = "icon.png"
 authors = "Max Henkel"
 description = '''Planes in Minecraft'''
 [[dependencies.plane]]
