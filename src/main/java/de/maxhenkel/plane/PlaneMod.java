@@ -10,7 +10,7 @@ import de.maxhenkel.plane.loottable.CopyPlaneData;
 import de.maxhenkel.plane.net.MessageControlPlane;
 import de.maxhenkel.plane.net.MessagePlaneGui;
 import de.maxhenkel.plane.sound.ModSounds;
-import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.player.Player;
@@ -27,7 +27,7 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.network.IContainerFactory;
+import net.neoforged.neoforge.network.ExtendedMenuSupplier;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -43,7 +43,7 @@ public class PlaneMod {
     public static final String MODID = "plane";
 
     private static final
-    DeferredRegister<MapCodec<? extends LootItemFunction>> LOOT_FUNCTION_TYPE_REGISTER = DeferredRegister.create(BuiltInRegistries.LOOT_FUNCTION_TYPE, PlaneMod.MODID);
+    DeferredRegister<MapCodec<? extends LootItemFunction>> LOOT_FUNCTION_TYPE_REGISTER = DeferredRegister.create(Registries.LOOT_FUNCTION_TYPE, PlaneMod.MODID);
     public static final DeferredHolder<MapCodec<? extends LootItemFunction>, MapCodec<CopyPlaneData>> COPY_PLANE_DATA = LOOT_FUNCTION_TYPE_REGISTER.register("copy_plane_data", () -> CopyPlaneData.CODEC);
 
     public static ServerConfig SERVER_CONFIG;
@@ -73,13 +73,12 @@ public class PlaneMod {
         CommonRegistry.registerMessage(registrar, MessagePlaneGui.class);
     }
 
-    private static final DeferredRegister<EntityType<?>> ENTITY_REGISTER = DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, PlaneMod.MODID);
+    private static final DeferredRegister<EntityType<?>> ENTITY_REGISTER = DeferredRegister.create(Registries.ENTITY_TYPE, PlaneMod.MODID);
     public static final DeferredHolder<EntityType<?>, EntityType<EntityPlane>> PLANE_ENTITY_TYPE = ENTITY_REGISTER.register("plane", () -> {
         return CommonRegistry.registerEntity(PlaneMod.MODID, "plane", MobCategory.MISC, EntityPlane.class, builder -> {
             builder
-                    .setTrackingRange(256)
-                    .setUpdateInterval(1)
-                    .setShouldReceiveVelocityUpdates(true)
+                    .clientTrackingRange(256)
+                    .updateInterval(1)
                     .sized(3.5F, 2F)
                     .eyeHeight(1F);
         });
@@ -87,9 +86,8 @@ public class PlaneMod {
     public static final DeferredHolder<EntityType<?>, EntityType<EntityCargoPlane>> CARGO_PLANE_ENTITY_TYPE = ENTITY_REGISTER.register("cargo_plane", () -> {
         return CommonRegistry.registerEntity(PlaneMod.MODID, "cargo_plane", MobCategory.MISC, EntityCargoPlane.class, builder -> {
             builder
-                    .setTrackingRange(256)
-                    .setUpdateInterval(1)
-                    .setShouldReceiveVelocityUpdates(true)
+                    .clientTrackingRange(256)
+                    .updateInterval(1)
                     .sized(3.5F, 2F)
                     .eyeHeight(1F);
         });
@@ -97,9 +95,8 @@ public class PlaneMod {
     public static final DeferredHolder<EntityType<?>, EntityType<EntityTransporterPlane>> TRANSPORTER_PLANE_ENTITY_TYPE = ENTITY_REGISTER.register("transporter_plane", () -> {
         return CommonRegistry.registerEntity(PlaneMod.MODID, "transporter_plane", MobCategory.MISC, EntityTransporterPlane.class, builder -> {
             builder
-                    .setTrackingRange(256)
-                    .setUpdateInterval(1)
-                    .setShouldReceiveVelocityUpdates(true)
+                    .clientTrackingRange(256)
+                    .updateInterval(1)
                     .sized(3.5F, 2F)
                     .eyeHeight(1F);
         });
@@ -107,17 +104,16 @@ public class PlaneMod {
     public static final DeferredHolder<EntityType<?>, EntityType<EntityBushPlane>> BUSH_PLANE_ENTITY_TYPE = ENTITY_REGISTER.register("bush_plane", () -> {
         return CommonRegistry.registerEntity(PlaneMod.MODID, "bush_plane", MobCategory.MISC, EntityBushPlane.class, builder -> {
             builder
-                    .setTrackingRange(256)
-                    .setUpdateInterval(1)
-                    .setShouldReceiveVelocityUpdates(true)
+                    .clientTrackingRange(256)
+                    .updateInterval(1)
                     .sized(3.5F, 2F)
                     .eyeHeight(1F);
         });
     });
 
-    private static final DeferredRegister<MenuType<?>> MENU_TYPE_REGISTER = DeferredRegister.create(BuiltInRegistries.MENU, PlaneMod.MODID);
+    private static final DeferredRegister<MenuType<?>> MENU_TYPE_REGISTER = DeferredRegister.create(Registries.MENU, PlaneMod.MODID);
     public static DeferredHolder<MenuType<?>, MenuType<ContainerPlane>> PLANE_CONTAINER_TYPE = MENU_TYPE_REGISTER.register("plane", () -> {
-        return new MenuType<>((IContainerFactory<ContainerPlane>) (windowId, inv, data) -> {
+        return new MenuType<>((ExtendedMenuSupplier<ContainerPlane>) (windowId, inv, data) -> {
             EntityPlaneSoundBase plane = getPlaneByUUID(inv.player, data.readUUID());
             if (plane == null) {
                 return null;

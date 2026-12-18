@@ -22,7 +22,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.*;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.List;
@@ -56,8 +56,8 @@ public class RenderEvents {
     }
 
     @SubscribeEvent
-    public void onRender(RenderGuiLayerEvent.Post evt) {
-        if (!VanillaGuiLayers.HOTBAR.equals(evt.getName())) {
+    public void onRender(RenderHudLayerEvent.Post evt) {
+        if (!VanillaHudLayers.HOTBAR.equals(evt.getName())) {
             return;
         }
         if (mc.gui.hud.isHidden()) {

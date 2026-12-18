@@ -4,6 +4,7 @@ import de.maxhenkel.plane.PlaneMod;
 import de.maxhenkel.plane.gui.ContainerPlane;
 import de.maxhenkel.plane.net.MessagePlaneGui;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -51,8 +52,11 @@ public class EntityPlane extends EntityPlaneBase {
                 public AbstractContainerMenu createMenu(int i, Inventory playerInventory, Player playerEntity) {
                     return new ContainerPlane(i, EntityPlane.this, playerInventory);
                 }
-            }, packetBuffer -> {
-                packetBuffer.writeUUID(getUUID());
+
+                @Override
+                public void writeClientSideData(AbstractContainerMenu menu, RegistryFriendlyByteBuf buffer) {
+                    buffer.writeUUID(getUUID());
+                }
             });
         } else {
             ClientPacketDistributor.sendToServer(new MessagePlaneGui(player, outside));

@@ -17,7 +17,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import net.neoforged.neoforge.common.NeoForge;
 import org.lwjgl.sdl.SDLScancode;
 
@@ -25,8 +25,8 @@ import org.lwjgl.sdl.SDLScancode;
 @EventBusSubscriber(modid = PlaneMod.MODID, value = Dist.CLIENT)
 public class PlaneClientMod {
 
-    private static final DeferredClientRegister.EntityRenderers ENTITY_RENDERERS = new DeferredClientRegister.EntityRenderers(PlaneMod.MODID);
-    private static final DeferredClientRegister.MenuScreen MENU_SCREENS = new DeferredClientRegister.MenuScreen(PlaneMod.MODID);
+    private static final DependentDeferredRegister.EntityRenderers ENTITY_RENDERERS = DependentDeferredRegister.createEntityRenderers(PlaneMod.MODID);
+    private static final DependentDeferredRegister.MenuScreen MENU_SCREENS = DependentDeferredRegister.createMenuScreens(PlaneMod.MODID);
 
     public static KeyMapping.Category KEY_CATEGORY_PLANE;
     public static KeyMapping PLANE_KEY;
